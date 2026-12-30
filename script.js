@@ -1,4 +1,5 @@
 const root = document.documentElement;
+const printButtons = document.querySelectorAll("#print-page, #print-contact");
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = themeToggle?.querySelector(".theme-icon");
 const menuToggle = document.getElementById("menu-toggle");
@@ -95,6 +96,12 @@ applyTheme(savedThemeMode() || systemTheme());
 
 themeQuery.addEventListener("change", () => {
   if (!savedThemeMode()) applyTheme(systemTheme());
+});
+
+printButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    window.print();
+  });
 });
 
 themeToggle?.addEventListener("click", () => {
