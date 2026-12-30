@@ -223,6 +223,89 @@ function playMechanicalClick() {
   osc.stop(now + 0.025);
 }
 
+function playPaperRustle() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!clickAudioCtx) {
+    clickAudioCtx = new AudioCtx();
+  }
+  if (clickAudioCtx.state === "suspended") {
+    clickAudioCtx.resume();
+  }
+
+  const now = clickAudioCtx.currentTime;
+  const duration = 0.55;
+  const bufferSize = Math.floor(clickAudioCtx.sampleRate * duration);
+  const noiseBuffer = clickAudioCtx.createBuffer(1, bufferSize, clickAudioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    const t = i / bufferSize;
+    const env = Math.sin(Math.PI * t) * (1 - t * 0.25);
+    data[i] = (Math.random() * 2 - 1) * env;
+  }
+
+  const noise = clickAudioCtx.createBufferSource();
+  noise.buffer = noiseBuffer;
+
+  const filter = clickAudioCtx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(750, now);
+  filter.frequency.exponentialRampToValueAtTime(1350, now + duration);
+  filter.Q.setValueAtTime(0.65, now);
+
+  const gain = clickAudioCtx.createGain();
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.065, now + 0.14);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(clickAudioCtx.destination);
+  noise.start(now);
+}
+
+// Smooth scroll with deceleration (ease-out) for navigation anchor links
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const id = link.getAttribute("href");
+    if (!id || id === "#") return;
+    const target = document.querySelector(id);
+    if (!target) return;
+
+    playPaperRustle();
+    event.preventDefault();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView();
+      return;
+    }
+
+    const startY = window.scrollY;
+    const header = document.querySelector(".site-header");
+    const offset = header ? header.offsetHeight : 0;
+    const targetY = Math.max(0, target.getBoundingClientRect().top + startY - offset);
+    const distance = targetY - startY;
+    const duration = 850;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Ease-out quart: brisk start, smooth deceleration near target
+      const eased = 1 - Math.pow(1 - t, 4);
+      window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        history.replaceState(null, "", id);
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+});
+
 flipCards.forEach((card) => {
   card.addEventListener("click", () => {
     playMechanicalClick();
@@ -241,7 +324,90 @@ window.addEventListener("load", syncAllFlipHeights);
 window.addEventListener("resize", syncAllFlipHeights);
 
 window.addEventListener("beforeprint", () => {
-  flipCards.forEach((card) => {
+  function playPaperRustle() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!clickAudioCtx) {
+    clickAudioCtx = new AudioCtx();
+  }
+  if (clickAudioCtx.state === "suspended") {
+    clickAudioCtx.resume();
+  }
+
+  const now = clickAudioCtx.currentTime;
+  const duration = 0.55;
+  const bufferSize = Math.floor(clickAudioCtx.sampleRate * duration);
+  const noiseBuffer = clickAudioCtx.createBuffer(1, bufferSize, clickAudioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    const t = i / bufferSize;
+    const env = Math.sin(Math.PI * t) * (1 - t * 0.25);
+    data[i] = (Math.random() * 2 - 1) * env;
+  }
+
+  const noise = clickAudioCtx.createBufferSource();
+  noise.buffer = noiseBuffer;
+
+  const filter = clickAudioCtx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(750, now);
+  filter.frequency.exponentialRampToValueAtTime(1350, now + duration);
+  filter.Q.setValueAtTime(0.65, now);
+
+  const gain = clickAudioCtx.createGain();
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.065, now + 0.14);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(clickAudioCtx.destination);
+  noise.start(now);
+}
+
+// Smooth scroll with deceleration (ease-out) for navigation anchor links
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const id = link.getAttribute("href");
+    if (!id || id === "#") return;
+    const target = document.querySelector(id);
+    if (!target) return;
+
+    playPaperRustle();
+    event.preventDefault();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView();
+      return;
+    }
+
+    const startY = window.scrollY;
+    const header = document.querySelector(".site-header");
+    const offset = header ? header.offsetHeight : 0;
+    const targetY = Math.max(0, target.getBoundingClientRect().top + startY - offset);
+    const distance = targetY - startY;
+    const duration = 850;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Ease-out quart: brisk start, smooth deceleration near target
+      const eased = 1 - Math.pow(1 - t, 4);
+      window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        history.replaceState(null, "", id);
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+});
+
+flipCards.forEach((card) => {
     setFlipCard(card, false);
     const inner = card.querySelector(".flip-card-inner");
     if (inner) inner.style.height = "";
