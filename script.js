@@ -1,0 +1,141 @@
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = themeToggle?.querySelector(".theme-icon");
+const menuToggle = document.getElementById("menu-toggle");
+const mobileNav = document.getElementById("mobile-nav");
+const copyEmailBtn = document.getElementById("copy-email");
+const yearEl = document.getElementById("year");
+const siteHeader = document.querySelector(".site-header");
+const navLinks = document.querySelector(".nav-links");
+const navIndicator = document.querySelector(".nav-indicator");
+const sectionIds = ["about", "experience", "projects", "contact"];
+const sectionLinks = sectionIds.flatMap((id) =>
+  Array.from(document.querySelectorAll(`a[href="#${id}"]`))
+);
+
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
+
+function updateHeader() {
+  siteHeader?.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+
+function currentSectionId() {
+  const marker = window.scrollY + (siteHeader?.offsetHeight || 64) + 24;
+  let current = "";
+  for (const id of sectionIds) {
+    const section = document.getElementById(id);
+    if (section && section.offsetTop <= marker) current = id;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = "contact";
+  }
+  return current;
+}
+
+function moveIndicator(link) {
+  if (!navLinks || !navIndicator) return;
+  if (!link || window.getComputedStyle(navLinks).display === "none") {
+    navIndicator.classList.remove("is-visible");
+    return;
+  }
+  const navBox = navLinks.getBoundingClientRect();
+  const linkBox = link.getBoundingClientRect();
+  navIndicator.style.width = `${linkBox.width}px`;
+  navIndicator.style.transform = `translateX(${linkBox.left - navBox.left}px)`;
+  navIndicator.classList.add("is-visible");
+}
+
+function updateActiveSection() {
+  const current = currentSectionId();
+  siteHeader?.classList.toggle("show-logo-photo", current !== "");
+  sectionLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${current}`;
+    link.classList.toggle("active", isActive);
+    if (isActive) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+  const desktopLink = navLinks?.querySelector(`a[href="#${current}"]`);
+  moveIndicator(desktopLink || null);
+}
+
+function updateNav() {
+  updateHeader();
+  updateActiveSection();
+}
+
+updateNav();
+window.addEventListener("scroll", updateNav, { passive: true });
+window.addEventListener("resize", updateActiveSection);
+
+const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function systemTheme() {
+  return themeQuery.matches ? "dark" : "light";
+}
+
+function savedThemeMode() {
+  const saved = localStorage.getItem("portfolio-theme-mode");
+  return saved === "light" || saved === "dark" ? saved : null;
+}
+
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  if (themeIcon) {
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+  }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.setAttribute("content", theme === "dark" ? "#241a10" : "#ead9ae");
+  }
+}
+
+applyTheme(savedThemeMode() || systemTheme());
+
+themeQuery.addEventListener("change", () => {
+  if (!savedThemeMode()) applyTheme(systemTheme());
+});
+
+themeToggle?.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  localStorage.setItem("portfolio-theme-mode", next);
+  applyTheme(next);
+});
+
+menuToggle?.addEventListener("click", () => {
+  if (!mobileNav) return;
+  const isHidden = mobileNav.hasAttribute("hidden");
+  if (isHidden) {
+    mobileNav.removeAttribute("hidden");
+    menuToggle.setAttribute("aria-expanded", "true");
+    siteHeader?.classList.add("menu-open");
+  } else {
+    mobileNav.setAttribute("hidden", "");
+    menuToggle.setAttribute("aria-expanded", "false");
+    siteHeader?.classList.remove("menu-open");
+  }
+});
+
+mobileNav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileNav.setAttribute("hidden", "");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    siteHeader?.classList.remove("menu-open");
+  });
+});
+
+copyEmailBtn?.addEventListener("click", async () => {
+  const email = copyEmailBtn.getAttribute("data-email") || "";
+  if (!email) return;
+  try {
+    await navigator.clipboard.writeText(email);
+    const original = copyEmailBtn.textContent;
+    copyEmailBtn.textContent = "Copied!";
+    setTimeout(() => {
+      copyEmailBtn.textContent = original;
+    }, 1800);
+  } catch {
+    copyEmailBtn.textContent = email;
+  }
+});

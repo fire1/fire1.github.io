@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ead9ae" />
+  <title>Angel Zaprianov — PHP Enterprise / Symfony Developer</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("portfolio-theme-mode");
+      var theme = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-photo-wrap">
+          <img class="logo-photo" src="images/portrait.png?v=3" alt="" width="42" height="42" />
+        </span>
+        <span class="logo-text">angel<span class="logo-dot" aria-hidden="true"></span>zaprianov</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon">☀</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-meta-row">
+        <span>PORTFOLIO — 2006 / 2026</span>
+        <span>REMOTE · BULGARIA</span>
+      </div>
+      <div class="hero-intro">
+        <div class="hero-copy">
+          <h1>Angel Zaprianov</h1>
+          <p class="hero-role">PHP Enterprise &amp; Symfony Developer</p>
+          <p class="hero-sub">
+            20+ years building production web systems, APIs, and integrations in PHP, Symfony, Linux,
+            MySQL, and JavaScript — with deep experience in image processing and embedded electronics.
+          </p>
+          <div class="hero-cta">
+            <a href="#experience" class="btn btn-primary">Experience</a>
+            <a href="#contact" class="btn btn-secondary">Contact</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="images/portrait.png?v=3" alt="Portrait of Angel Zaprianov" width="176" height="176" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-head">
+        <span class="section-num">01 /</span>
+        <div>
+          <h2>About</h2>
+          <p>Background, systems work, and core technologies.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            At <strong>M+W Media Networks</strong>, I built and later led a full rewrite of an
+            internal Digital Asset Management (DAM) system for photo workflows and image processing,
+            automating over 10,000 photos a day at peak.
+          </p>
+          <p>
+            At <strong>brandport</strong>, I continued development and DevOps on that same system,
+            integrating Linux kernel <code>inotify</code> file-change events so the web file explorer
+            updates live, alongside a Zig desktop client for chunked multi-gigabyte uploads.
+          </p>
+          <p>
+            Outside enterprise PHP/Symfony, I build independent products like
+            <a class="accent" href="https://ailiak.com" target="_blank" rel="noreferrer">Ailiak</a>
+            and <strong>AiliakMail</strong>, and work on microcontroller and electronics projects.
+          </p>
+        </div>
+        <div class="skills-card">
+          <h3>Skills &amp; Technologies</h3>
+          <div class="tag-list">
+            <span class="tag">PHP</span>
+            <span class="tag">Symfony</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Vue 3</span>
+            <span class="tag">Rust</span>
+            <span class="tag">C / C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Linux</span>
+            <span class="tag">DevOps</span>
+            <span class="tag">FFmpeg</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Cloudflare Workers</span>
+            <span class="tag">Arduino / Embedded</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section container">
+      <div class="section-head">
+        <span class="section-num">02 /</span>
+        <div>
+          <h2>Experience</h2>
+          <p>20+ years with PHP, from freelance websites to enterprise DAM, manufacturing, public-sector, and web systems.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Support</span>
+            <span class="timeline-date">Aug 2026 — Present</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-brandport.png" alt="brandport logo" loading="lazy" />
+            brandport (M+M Group)
+          </p>
+          <p>Support for the internal digital asset management system.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Symfony Senior Full-Stack Developer &amp; DevOps</span>
+            <span class="timeline-date">Jan 2026 — Jul 2026</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-brandport.png" alt="brandport logo" loading="lazy" />
+            brandport (M+M Group)
+          </p>
+          <p>
+            Continued development and DevOps on the internal DAM. Integrated Linux kernel
+            <code>inotify</code> file-change events on the Samba share for a live web file explorer,
+            and built a Zig desktop client (Linux/macOS) for chunked 500 MB–2 GB uploads.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Software Development Team Lead</span>
+            <span class="timeline-date">Aug 2020 — Oct 2023</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-mw.png" alt="M+W Media Networks logo" loading="lazy" />
+            M+W Media Networks (Meyle+Müller)
+          </p>
+          <p>
+            Led the software team and a full rewrite of the internal DAM for media production:
+            order folders, FTP automations, image/clipping-path workflows, Adobe UXP live updates
+            over HTTP/2 (Mercure), and GIMP clipping-path metadata integration.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Developer</span>
+            <span class="timeline-date">Jul 2015 — Aug 2020</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-mw.png" alt="M+W Media Networks logo" loading="lazy" />
+            M+W Media Networks (Meyle+Müller)
+          </p>
+          <p>
+            Built and maintained the first internal DAM, integrated external DAM OMN by
+            reverse-engineering Adobe AMF3, and automated over 10,000 photos/day (~1 TB/week).
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Back-end Developer</span>
+            <span class="timeline-date">Sep 2014 — Jan 2015</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-astral.png" alt="Astral Holidays logo" loading="lazy" />
+            Astral Holidays
+          </p>
+          <p>Improved performance of a PHP hotel booking platform and refactored legacy code.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Full-stack Developer</span>
+            <span class="timeline-date">May 2014 — Jul 2014</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-porsche.png" alt="Yuri Gagarin PLC / Porsche AG logo" loading="lazy" />
+            Yuri Gagarin PLC / Porsche AG
+          </p>
+          <p>
+            Built a machine-mounted touch-tablet kiosk running custom Chrome OS (Chromium, C++,
+            PHP, JS) and designed a custom ERP suite for manufacturing operations.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Full-stack and Lead Developer</span>
+            <span class="timeline-date">Oct 2008 — Apr 2014</span>
+          </div>
+          <p class="timeline-org">
+            <img class="company-logo" src="images/logo-infohelp.png" alt="Infohelp logo" loading="lazy" />
+            Infohelp, Plovdiv
+          </p>
+          <p>
+            Delivered public-service, telecom, and media systems: Ministry of Interior traffic-camera
+            ticketing &amp; C++ plate recognition (&gt;90% accuracy), 1410 election-night link,
+            national 11818 directory + Android client, and a 5M+ record European radio crawler.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-role">Full-stack Freelancer</span>
+            <span class="timeline-date">2004 — 2008</span>
+          </div>
+          <p class="timeline-org">Independent</p>
+          <p>Built PHP websites as a full-stack freelancer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <span class="section-num">03 /</span>
+        <div>
+          <h2>Personal &amp; Hobby Projects</h2>
+          <p>Independent products, open-source tools, and hardware builds.</p>
+        </div>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="images/ailiak.png" alt="Ailiak web app screenshot" loading="lazy" />
+          </div>
+          <div class="project-top">
+            <h3>Ailiak</h3>
+            <div class="project-links">
+              <a href="https://ailiak.com" target="_blank" rel="noreferrer">Live</a>
+            </div>
+          </div>
+          <p>
+            Calm desk for notes and daily tasks. Built with Firebase Auth, Firestore, and a
+            Cloudflare Worker MCP API, featuring slash commands, pins, drafts, time tracking,
+            CSV import/export, and ticket sync.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Vue 3</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Cloudflare Workers</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="images/ailiak-mail.png" alt="AiliakMail desktop client screenshot" loading="lazy" />
+          </div>
+          <div class="project-top">
+            <h3>AiliakMail</h3>
+            <div class="project-links">
+              <a href="https://ailiak.com/download" target="_blank" rel="noreferrer">Download</a>
+            </div>
+          </div>
+          <p>
+            Cross-platform Rust desktop mail client with OAuth, IMAP/SMTP, multi-account sync,
+            SQLite cache, one-step Ailiak Desk task creation, and a stdio MCP server for agents.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Rust</span>
+            <span class="tag">egui</span>
+            <span class="tag">IMAP / SMTP</span>
+            <span class="tag">SQLite</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="images/arduino-mid.png" alt="ArduinoMid onboard computer hardware" loading="lazy" />
+          </div>
+          <div class="project-top">
+            <h3>ArduinoMid</h3>
+            <div class="project-links">
+              <a href="https://github.com/fire1/ArduinoMid" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+          <p>
+            Replacement onboard computer for GM cars (2000–2010) with ECU decoding, Android app,
+            and reverse-engineered protocols for the cluster, Sony remote, and LPG switch.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Arduino</span>
+            <span class="tag">C++</span>
+            <span class="tag">Android</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="images/water-system.png" alt="WaterSystem controller hardware" loading="lazy" />
+          </div>
+          <div class="project-top">
+            <h3>WaterSystem</h3>
+            <div class="project-links">
+              <a href="https://github.com/fire1/WaterSystem" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+          <p>
+            24/7 automated well and tank controller with pump scheduling, LCD interface, safety
+            rules, and a remote node reporting main-tank level over a two-wire link.
+          </p>
+          <div class="tag-list">
+            <span class="tag">C++</span>
+            <span class="tag">Arduino Mega 2560</span>
+            <span class="tag">ATmega8</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <h3>AxFormBundle</h3>
+            <div class="project-links">
+              <a href="https://github.com/fire1/ax-form-bundle" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </div>
+          <p>
+            Symfony bundle for AJAX modal and multi-step forms, built for clean server-driven
+            enterprise workflows.
+          </p>
+          <div class="tag-list">
+            <span class="tag">PHP</span>
+            <span class="tag">Symfony</span>
+            <span class="tag">AJAX</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <h3>CLI &amp; Editor Tools</h3>
+            <div class="project-links">
+              <a href="https://github.com/fire1" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </div>
+          <p>
+            Cross-platform <strong>ailiak-cli</strong> (TypeScript), Symfony plugins for Zed and
+            Fresh (<code>zed-symfony</code>, <code>fresh-symfony-plugin</code>), plus Arduino
+            libraries <code>CmdSerial</code> and <code>PulseCom</code>.
+          </p>
+          <div class="tag-list">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Symfony</span>
+            <span class="tag">Arduino</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <h2>Let's work together</h2>
+        <p>
+          Remote (Bulgaria) · +359 894 448 681 · Bulgarian (native), English
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:anzaprianov@gmail.com" class="btn btn-primary">anzaprianov@gmail.com</a>
+          <button id="copy-email" class="btn btn-secondary" type="button" data-email="anzaprianov@gmail.com">
+            Copy Email
+          </button>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/fire1" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/angel-zaprianov-35392348" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://ailiak.com" target="_blank" rel="noreferrer">ailiak.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> Angel Zaprianov.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
