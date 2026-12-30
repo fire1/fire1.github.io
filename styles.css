@@ -402,6 +402,26 @@ main {
   box-shadow: 0 10px 24px var(--shadow);
 }
 
+.project-card.flip-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-card.flip-card .flip-card-inner {
+  flex: 1;
+}
+
+.project-card .flip-card-front,
+.project-card .flip-card-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .hero-copy {
   min-width: 0;
   flex: 1 1 auto;
@@ -727,6 +747,10 @@ a {
   color: var(--gold);
 }
 
+.project-links a {
+  color: var(--gold);
+}
+
 .project-links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -822,6 +846,13 @@ a {
 
 .flip-details li + li {
   margin-top: 6px;
+}
+
+.flip-details a {
+  display: inline;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .timeline-header {

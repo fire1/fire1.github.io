@@ -144,7 +144,10 @@ function syncFlipHeight(card) {
   front.style.minHeight = "0px";
   back.style.minHeight = "0px";
   inner.style.height = "auto";
-  const next = face.offsetHeight;
+  const frontHeight = front.offsetHeight;
+  const next = card.classList.contains("project-card")
+    ? Math.max(frontHeight, face.offsetHeight)
+    : face.offsetHeight;
   front.style.minHeight = "";
   back.style.minHeight = "";
   inner.style.height = `${start}px`;
@@ -307,7 +310,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 flipCards.forEach((card) => {
-  card.addEventListener("click", () => {
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
     playMechanicalClick();
     setFlipCard(card, !card.classList.contains("is-flipped"));
   });

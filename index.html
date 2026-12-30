@@ -442,90 +442,170 @@
         </div>
       </div>
       <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-thumb">
-            <img src="images/ailiak.jpg" alt="Ailiak web app screenshot" loading="lazy" />
-          </div>
-          <div class="project-top">
-            <h3>Ailiak</h3>
-            <div class="project-links">
-              <a href="https://ailiak.com" target="_blank" rel="noreferrer">Live</a>
+        <article class="project-card flip-card" tabindex="0" role="button" aria-expanded="false" aria-label="Ailiak. Show more project details">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="project-thumb">
+                <img src="images/ailiak.jpg" alt="Ailiak web app screenshot" loading="lazy" />
+              </div>
+              <div class="project-top">
+                <h3>Ailiak</h3>
+                <div class="project-links">
+                  <a href="https://ailiak.com" target="_blank" rel="noreferrer">Live</a>
+                </div>
+              </div>
+              <p>
+                Calm desk for notes and daily tasks. Built with Firebase Auth, Firestore, and a
+                Cloudflare Worker MCP API, featuring slash commands, pins, drafts, time tracking,
+                CSV import/export, and ticket sync.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Vue 3</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Cloudflare Workers</span>
+              </div>
+              <span class="flip-hint">Details</span>
             </div>
-          </div>
-          <p>
-            Calm desk for notes and daily tasks. Built with Firebase Auth, Firestore, and a
-            Cloudflare Worker MCP API, featuring slash commands, pins, drafts, time tracking,
-            CSV import/export, and ticket sync.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Vue 3</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Cloudflare Workers</span>
+            <div class="flip-card-back">
+              <div class="project-top">
+                <h3>Ailiak</h3>
+                <div class="project-links">
+                  <a href="https://ailiak.com" target="_blank" rel="noreferrer">Live</a>
+                </div>
+              </div>
+              <ul class="flip-details">
+                <li>Day-by-day personal Desk with guest canvas, pins, drafts, voice input, Done summary, and Diary.</li>
+                <li>Shared Groups (<code>+public</code> / <code>-private</code>) with optional browser push updates (VAPID).</li>
+                <li>Studio tools for organizing the day, CSV import/export, and AI agent tokens via a Cloudflare Worker MCP API.</li>
+                <li>Built with Vue 3, Vite, Pinia, Firebase Auth, and Cloud Firestore.</li>
+              </ul>
+              <span class="flip-hint">Back</span>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-thumb">
-            <img src="images/ailiak-mail.jpg" alt="AiliakMail desktop client screenshot" loading="lazy" />
-          </div>
-          <div class="project-top">
-            <h3>AiliakMail</h3>
-            <div class="project-links">
-              <a href="https://ailiak.com/download" target="_blank" rel="noreferrer">Download</a>
+        <article class="project-card flip-card" tabindex="0" role="button" aria-expanded="false" aria-label="AiliakMail. Show more project details">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="project-thumb">
+                <img src="images/ailiak-mail.jpg" alt="AiliakMail desktop client screenshot" loading="lazy" />
+              </div>
+              <div class="project-top">
+                <h3>AiliakMail</h3>
+                <div class="project-links">
+                  <a href="https://ailiak.com/download" target="_blank" rel="noreferrer">Download</a>
+                </div>
+              </div>
+              <p>
+                Cross-platform Rust desktop mail client with OAuth, IMAP/SMTP, multi-account sync,
+                SQLite cache, one-step Ailiak Desk task creation, and a stdio MCP server for agents.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Rust</span>
+                <span class="tag">egui</span>
+                <span class="tag">IMAP / SMTP</span>
+                <span class="tag">SQLite</span>
+              </div>
+              <span class="flip-hint">Details</span>
             </div>
-          </div>
-          <p>
-            Cross-platform Rust desktop mail client with OAuth, IMAP/SMTP, multi-account sync,
-            SQLite cache, one-step Ailiak Desk task creation, and a stdio MCP server for agents.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Rust</span>
-            <span class="tag">egui</span>
-            <span class="tag">IMAP / SMTP</span>
-            <span class="tag">SQLite</span>
+            <div class="flip-card-back">
+              <div class="project-top">
+                <h3>AiliakMail</h3>
+                <div class="project-links">
+                  <a href="https://ailiak.com/download" target="_blank" rel="noreferrer">Download</a>
+                </div>
+              </div>
+              <ul class="flip-details">
+                <li>Local-first desktop email client in Rust + egui with IMAP (Google OAuth / App Password) and POP3 sync into SQLite.</li>
+                <li>Renders HTML mail in an embedded OS webview (wry) with remote image blocking by default.</li>
+                <li>Multi-account rail, Ailiak Desk bridge to turn emails into tasks, and Calendar day view.</li>
+                <li>Cross-platform installers (Linux AppImage/.deb, macOS .dmg, Windows .exe) with in-app updates.</li>
+              </ul>
+              <span class="flip-hint">Back</span>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-thumb">
-            <img src="images/arduino-mid.jpg" alt="ArduinoMid onboard computer hardware" loading="lazy" />
-          </div>
-          <div class="project-top">
-            <h3>ArduinoMid</h3>
-            <div class="project-links">
-              <a href="https://github.com/fire1/ArduinoMid" target="_blank" rel="noreferrer">Code</a>
+        <article class="project-card flip-card" tabindex="0" role="button" aria-expanded="false" aria-label="ArduinoMid. Show more project details">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="project-thumb">
+                <img src="images/arduino-mid.jpg" alt="ArduinoMid onboard computer hardware" loading="lazy" />
+              </div>
+              <div class="project-top">
+                <h3>ArduinoMid</h3>
+                <div class="project-links">
+                  <a href="https://github.com/fire1/ArduinoMid" target="_blank" rel="noreferrer">github.com</a>
+                </div>
+              </div>
+              <p>
+                Replacement onboard computer for GM cars (2000–2010) with ECU decoding, Android app,
+                and reverse-engineered protocols for the cluster, Sony remote, and LPG switch.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Arduino</span>
+                <span class="tag">C++</span>
+                <span class="tag">Android</span>
+              </div>
+              <span class="flip-hint">Details</span>
             </div>
-          </div>
-          <p>
-            Replacement onboard computer for GM cars (2000–2010) with ECU decoding, Android app,
-            and reverse-engineered protocols for the cluster, Sony remote, and LPG switch.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Arduino</span>
-            <span class="tag">C++</span>
-            <span class="tag">Android</span>
+            <div class="flip-card-back">
+              <div class="project-top">
+                <h3>ArduinoMid</h3>
+                <div class="project-links">
+                  <a href="https://github.com/fire1/ArduinoMid" target="_blank" rel="noreferrer">github.com</a>
+                </div>
+              </div>
+              <ul class="flip-details">
+                <li>Reverse-engineered the onboard car computer and related vehicle sensors on an Arduino Mega 2560.</li>
+                <li>Replaces the factory Multi-Information Display (MID) on Vauxhall / Opel Astra G &amp; Frontera using original vehicle interface connections.</li>
+                <li>Decodes live ECU telemetry, fuel consumption, temperatures, and range.</li>
+                <li>Reverse-engineered LPG ECU communication with a <a href="https://github.com/fire1/PulseCom" target="_blank" rel="noreferrer">custom protocol</a>, plus an Android app and protocols for the cluster and Sony steering remote.</li>
+              </ul>
+              <span class="flip-hint">Back</span>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-thumb">
-            <img src="images/water-system.png" alt="WaterSystem controller hardware" loading="lazy" />
-          </div>
-          <div class="project-top">
-            <h3>WaterSystem</h3>
-            <div class="project-links">
-              <a href="https://github.com/fire1/WaterSystem" target="_blank" rel="noreferrer">Code</a>
+        <article class="project-card flip-card" tabindex="0" role="button" aria-expanded="false" aria-label="WaterSystem. Show more project details">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="project-thumb">
+                <img src="images/water-system.png" alt="WaterSystem controller hardware" loading="lazy" />
+              </div>
+              <div class="project-top">
+                <h3>WaterSystem</h3>
+                <div class="project-links">
+                  <a href="https://github.com/fire1/WaterSystem" target="_blank" rel="noreferrer">github.com</a>
+                </div>
+              </div>
+              <p>
+                24/7 automated well and tank controller with pump scheduling, LCD interface, safety
+                rules, and a remote node reporting main-tank level over a two-wire link.
+              </p>
+              <div class="tag-list">
+                <span class="tag">C++</span>
+                <span class="tag">Arduino Mega 2560</span>
+                <span class="tag">ATmega8</span>
+              </div>
+              <span class="flip-hint">Details</span>
             </div>
-          </div>
-          <p>
-            24/7 automated well and tank controller with pump scheduling, LCD interface, safety
-            rules, and a remote node reporting main-tank level over a two-wire link.
-          </p>
-          <div class="tag-list">
-            <span class="tag">C++</span>
-            <span class="tag">Arduino Mega 2560</span>
-            <span class="tag">ATmega8</span>
+            <div class="flip-card-back">
+              <div class="project-top">
+                <h3>WaterSystem</h3>
+                <div class="project-links">
+                  <a href="https://github.com/fire1/WaterSystem" target="_blank" rel="noreferrer">github.com</a>
+                </div>
+              </div>
+              <ul class="flip-details">
+                <li>24/7 mains-controlled well and tank management controller handling 2 kW pump loads via SSR (solid-state relay), built on an Arduino Mega 2560.</li>
+                <li>Handles pump scheduling, dry-run/overflow safety rules, and an on-device LCD interface.</li>
+                <li>Monitors winter temperatures for the pumps and water tanks to prevent freezing.</li>
+                <li>Includes a remote ATmega8 sensor node powered and communicating over a 60 m two-wire link to report main-tank water level.</li>
+              </ul>
+              <span class="flip-hint">Back</span>
+            </div>
           </div>
         </article>
 
