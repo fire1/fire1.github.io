@@ -153,6 +153,13 @@ function syncFlipHeight(card) {
 }
 
 function setFlipCard(card, flipped) {
+  if (flipped) {
+    flipCards.forEach((other) => {
+      if (other !== card && other.classList.contains("is-flipped")) {
+        setFlipCard(other, false);
+      }
+    });
+  }
   card.classList.toggle("is-flipped", flipped);
   card.setAttribute("aria-expanded", flipped ? "true" : "false");
   syncFlipHeight(card);
@@ -162,13 +169,69 @@ function syncAllFlipHeights() {
   flipCards.forEach((card) => syncFlipHeight(card));
 }
 
+let clickAudioCtx = null;
+
+function playMechanicalClick() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!clickAudioCtx) {
+    clickAudioCtx = new AudioCtx();
+  }
+  if (clickAudioCtx.state === "suspended") {
+    clickAudioCtx.resume();
+  }
+
+  const now = clickAudioCtx.currentTime;
+
+  // Tactile snap (short filtered noise burst)
+  const bufferSize = Math.floor(clickAudioCtx.sampleRate * 0.015);
+  const noiseBuffer = clickAudioCtx.createBuffer(1, bufferSize, clickAudioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+  }
+  const noise = clickAudioCtx.createBufferSource();
+  noise.buffer = noiseBuffer;
+
+  const filter = clickAudioCtx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(2400, now);
+  filter.Q.setValueAtTime(1.4, now);
+
+  const noiseGain = clickAudioCtx.createGain();
+  noiseGain.gain.setValueAtTime(0.28, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(clickAudioCtx.destination);
+  noise.start(now);
+
+  // Switch housing thud
+  const osc = clickAudioCtx.createOscillator();
+  const oscGain = clickAudioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(190, now);
+  osc.frequency.exponentialRampToValueAtTime(65, now + 0.025);
+
+  oscGain.gain.setValueAtTime(0.18, now);
+  oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+
+  osc.connect(oscGain);
+  oscGain.connect(clickAudioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.025);
+}
+
 flipCards.forEach((card) => {
   card.addEventListener("click", () => {
+    playMechanicalClick();
     setFlipCard(card, !card.classList.contains("is-flipped"));
   });
   card.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
+    playMechanicalClick();
     setFlipCard(card, !card.classList.contains("is-flipped"));
   });
 });

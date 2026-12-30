@@ -657,7 +657,8 @@ main {
   cursor: pointer;
 }
 
-.flip-card:focus-visible {
+.flip-card:focus-visible,
+.flip-card.is-flipped {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -699,7 +700,11 @@ main {
 .flip-card:hover .flip-card-front,
 .flip-card:hover .flip-card-back,
 .flip-card:focus-visible .flip-card-front,
-.flip-card:focus-visible .flip-card-back {
+.flip-card:focus-visible .flip-card-back,
+.flip-card:active .flip-card-front,
+.flip-card:active .flip-card-back,
+.flip-card.is-flipped .flip-card-front,
+.flip-card.is-flipped .flip-card-back {
   border-color: var(--gold);
 }
 
@@ -722,6 +727,25 @@ main {
 
 .flip-details li + li {
   margin-top: 6px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.timeline-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.timeline-heading {
+  flex: 1;
+  min-width: 0;
 }
 
 .timeline-meta {
@@ -748,14 +772,18 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 6px 0 8px;
+  margin: 4px 0 8px;
   color: var(--ink);
   font-size: 0.92rem;
 }
 
+.timeline-heading .timeline-org {
+  margin: 4px 0 0;
+}
+
 .company-logo {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   border: 0;
   border-radius: var(--radius);
@@ -767,8 +795,8 @@ main {
 
 .company-logo-wide {
   width: auto;
-  max-width: 96px;
-  height: 32px;
+  max-width: 120px;
+  height: 44px;
 }
 
 .company-logo-gagarin-light,
@@ -793,6 +821,7 @@ main {
 .timeline-item:hover .company-logo,
 .timeline-item:focus-within .company-logo {
   filter: grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) brightness(1);
+  transition-delay: 400ms;
 }
 
 [data-theme="dark"] .timeline-item:hover .company-logo,
