@@ -378,6 +378,15 @@ main {
     2px 3px 6px var(--photo-shadow-close);
 }
 
+[data-theme="dark"] .hero-photo-wrap::before {
+  border-color: var(--gold);
+}
+
+[data-theme="dark"] .hero-photo {
+  border-color: var(--paper);
+  background: var(--paper);
+}
+
 .hero h1 {
   margin: 0 0 10px;
   font-family: var(--serif);
@@ -641,6 +650,32 @@ main {
 }
 
 .timeline-item {
+  perspective: 1200px;
+}
+
+.flip-card {
+  cursor: pointer;
+}
+
+.flip-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.flip-card-inner {
+  display: grid;
+  align-items: start;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, height 0.6s ease;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  grid-area: 1 / 1;
   background-color: var(--paper-raised);
   background-image: var(--texture);
   background-repeat: repeat;
@@ -648,13 +683,45 @@ main {
   background-blend-mode: var(--texture-blend);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px 22px;
+  padding: 20px 22px 16px;
   box-shadow: 0 10px 24px var(--shadow);
+  min-height: 100%;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: border-color 0.15s ease;
 }
 
-.timeline-item:hover {
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.flip-card:hover .flip-card-front,
+.flip-card:hover .flip-card-back,
+.flip-card:focus-visible .flip-card-front,
+.flip-card:focus-visible .flip-card-back {
   border-color: var(--gold);
+}
+
+.flip-hint {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.flip-details {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.flip-details li + li {
+  margin-top: 6px;
 }
 
 .timeline-meta {
@@ -687,15 +754,40 @@ main {
 }
 
 .company-logo {
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius);
-  background: var(--paper);
-  filter: grayscale(1) sepia(0.55) saturate(1.2) hue-rotate(-10deg) brightness(1.04);
+  background: transparent;
+  filter: grayscale(1) sepia(0.9) saturate(1.8) hue-rotate(-18deg) brightness(0.68) contrast(1.22);
   transition: filter 0.45s ease;
   flex-shrink: 0;
+}
+
+.company-logo-wide {
+  width: auto;
+  max-width: 96px;
+  height: 32px;
+}
+
+.company-logo-gagarin-light,
+.company-logo-infohelp-light {
+  display: none;
+}
+
+[data-theme="dark"] .company-logo {
+  filter: grayscale(1) sepia(0.72) saturate(1.45) hue-rotate(-12deg) brightness(1.18) contrast(1.06);
+}
+
+[data-theme="dark"] .company-logo-gagarin,
+[data-theme="dark"] .company-logo-infohelp {
+  display: none;
+}
+
+[data-theme="dark"] .company-logo-gagarin-light,
+[data-theme="dark"] .company-logo-infohelp-light {
+  display: block;
 }
 
 .timeline-item:hover .company-logo,
@@ -703,7 +795,13 @@ main {
   filter: grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) brightness(1);
 }
 
-.timeline-item p:last-child {
+[data-theme="dark"] .timeline-item:hover .company-logo,
+[data-theme="dark"] .timeline-item:focus-within .company-logo {
+  filter: grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) brightness(1);
+}
+
+.flip-card-front p:last-of-type,
+.flip-card-back p:last-of-type {
   margin: 0;
   color: var(--muted);
   font-size: 0.95rem;
@@ -1000,8 +1098,26 @@ main {
 
   .skills-card,
   .project-card,
-  .timeline-item {
+  .flip-card-front {
     padding: 12px 14px;
+  }
+
+  .flip-card-inner {
+    height: auto !important;
+    transform: none !important;
+    transition: none;
+  }
+
+  .flip-card-back,
+  .flip-hint,
+  .flip-intro {
+    display: none !important;
+  }
+
+  .flip-card-front {
+    background: #ffffff;
+    background-image: none;
+    box-shadow: none;
   }
 
   .timeline {
@@ -1029,6 +1145,20 @@ main {
     filter: grayscale(1);
   }
 
+  .company-logo-gagarin,
+  .company-logo-infohelp {
+    display: block !important;
+  }
+
+  .company-logo-gagarin-light,
+  .company-logo-infohelp-light {
+    display: none !important;
+  }
+
+  .company-logo {
+    filter: grayscale(1) !important;
+  }
+
   .contact-card {
     padding: 16px 0 8px;
     border: 0;
@@ -1043,7 +1173,7 @@ main {
   .contact-card p,
   .about-text p,
   .project-card p,
-  .timeline-item p:last-child {
+  .flip-card-front p:last-of-type {
     font-size: 0.9rem;
   }
 
@@ -1086,7 +1216,8 @@ main {
   .logo,
   .site-header.show-logo-photo .logo,
   .logo-photo-wrap,
-  .site-header.show-logo-photo .logo-photo-wrap {
+  .site-header.show-logo-photo .logo-photo-wrap,
+  .flip-card-inner {
     transition: none;
   }
 }

@@ -132,6 +132,61 @@ mobileNav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+const flipCards = document.querySelectorAll(".flip-card");
+
+function syncFlipHeight(card) {
+  const inner = card.querySelector(".flip-card-inner");
+  const front = card.querySelector(".flip-card-front");
+  const back = card.querySelector(".flip-card-back");
+  const face = card.classList.contains("is-flipped") ? back : front;
+  if (!inner || !front || !back || !face) return;
+  const start = inner.offsetHeight;
+  front.style.minHeight = "0px";
+  back.style.minHeight = "0px";
+  inner.style.height = "auto";
+  const next = face.offsetHeight;
+  front.style.minHeight = "";
+  back.style.minHeight = "";
+  inner.style.height = `${start}px`;
+  inner.offsetHeight;
+  inner.style.height = `${next}px`;
+}
+
+function setFlipCard(card, flipped) {
+  card.classList.toggle("is-flipped", flipped);
+  card.setAttribute("aria-expanded", flipped ? "true" : "false");
+  syncFlipHeight(card);
+}
+
+function syncAllFlipHeights() {
+  flipCards.forEach((card) => syncFlipHeight(card));
+}
+
+flipCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    setFlipCard(card, !card.classList.contains("is-flipped"));
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    setFlipCard(card, !card.classList.contains("is-flipped"));
+  });
+});
+
+syncAllFlipHeights();
+window.addEventListener("load", syncAllFlipHeights);
+window.addEventListener("resize", syncAllFlipHeights);
+
+window.addEventListener("beforeprint", () => {
+  flipCards.forEach((card) => {
+    setFlipCard(card, false);
+    const inner = card.querySelector(".flip-card-inner");
+    if (inner) inner.style.height = "";
+  });
+});
+
+window.addEventListener("afterprint", syncAllFlipHeights);
+
 copyEmailBtn?.addEventListener("click", async () => {
   const email = copyEmailBtn.getAttribute("data-email") || "";
   if (!email) return;
