@@ -895,11 +895,13 @@ body {
   }
 }
 
-a {
+.timeline-meta {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
+  width: 100%;
 }
 
 .timeline-role {
@@ -913,6 +915,8 @@ a {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .timeline-org {
@@ -1113,7 +1117,7 @@ a {
   }
 
   .hero-photo-wrap {
-    margin: 0 10px 10px 0;
+    margin: 0 auto 10px;
   }
 
   .hero-photo-wrap::before {
@@ -1247,7 +1251,7 @@ a {
   }
 
   .hero-photo-wrap {
-    margin: 0 8px 8px 0;
+    margin: 0 auto 8px;
   }
 
   .hero-photo-wrap::before {
