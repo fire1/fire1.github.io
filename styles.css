@@ -980,6 +980,10 @@ main {
 }
 
 @media (max-width: 640px) {
+  #experience .flip-card-front .timeline-date {
+    display: none;
+  }
+
   .nav-links {
     display: none;
   }
