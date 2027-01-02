@@ -227,28 +227,7 @@ code {
   height: 100%;
 }
 
-.nav-links @keyframes pageReveal {
-  from {
-    opacity: 0;
-    filter: blur(28px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-body {
-  animation: pageReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
-}
-
-a {
+.nav-links a {
   font-family: var(--sans);
   color: var(--muted);
   font-size: 0.72rem;
@@ -324,28 +303,7 @@ a {
   display: none;
 }
 
-.mobile-nav @keyframes pageReveal {
-  from {
-    opacity: 0;
-    filter: blur(28px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-body {
-  animation: pageReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
-}
-
-a {
+.mobile-nav a {
   font-family: var(--sans);
   color: var(--muted);
   font-size: 0.78rem;
@@ -496,28 +454,7 @@ main {
   line-height: 1.75;
 }
 
-.hero-ct@keyframes pageReveal {
-  from {
-    opacity: 0;
-    filter: blur(28px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-body {
-  animation: pageReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
-}
-
-a {
+.hero-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -661,6 +598,10 @@ a {
   font-family: var(--sans);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .tag {
+  border-color: var(--faint);
 }
 
 /* Projects */
@@ -855,6 +796,14 @@ a {
   text-underline-offset: 3px;
 }
 
+.timeline-item .tag-list {
+  margin-top: 12px;
+}
+
+.timeline-item .tag-list:empty {
+  display: none;
+}
+
 .timeline-header {
   display: flex;
   align-items: center;
@@ -872,27 +821,6 @@ a {
 .timeline-heading {
   flex: 1;
   min-width: 0;
-}
-
-.timeline-met@keyframes pageReveal {
-  from {
-    opacity: 0;
-    filter: blur(28px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-body {
-  animation: pageReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
 }
 
 .timeline-meta {
@@ -1167,28 +1095,7 @@ body {
     line-height: 1.45;
   }
 
-  @keyframes pageReveal {
-  from {
-    opacity: 0;
-    filter: blur(28px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-body {
-  animation: pageReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
-}
-
-a {
+  a {
     color: inherit;
     text-decoration: none;
   }
